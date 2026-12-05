@@ -1,0 +1,28 @@
+menu "语音玩具 M1 配置"
+
+    config WIFI_SSID
+        string "WiFi 名称"
+        default ""
+        help
+            玩具要连接的 2.4GHz WiFi。M1 只支持 2.4GHz。
+
+    config WIFI_PASSWORD
+        string "WiFi 密码"
+        default ""
+        help
+            WiFi 密码。留空则连接开放网络。
+
+    config ASR_SERVER_URL
+        string "ASR 代理地址"
+        default "http://192.168.1.100:8000/asr"
+        help
+            代理服务的 /asr 接口完整 URL。开发期填运行代理的电脑在局域网中的 IP。
+
+    config MAX_RECORD_SECONDS
+        int "最长录音秒数"
+        range 5 60
+        default 30
+        help
+            按住按钮超过这个时间会自动结束录音并上传，防止忘松手。
+
+endmenu
