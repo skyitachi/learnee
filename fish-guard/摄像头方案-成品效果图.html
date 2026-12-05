@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>鱼缸小卫士 · 摄像头方案成品效果图</title>
+<style>
+  html,body{margin:0;padding:0;background:#f4f4f2;}
+  .sheet{display:flex;justify-content:center;padding:24px 0;}
+  svg{display:block;max-width:100%;height:auto;box-shadow:0 1px 6px rgba(0,0,0,.08);}
+</style>
+</head>
+<body>
+<div class="sheet">
+<svg width="1240" height="900" viewBox="0 0 1240 900" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">
+<rect x="0" y="0" width="1240" height="900" fill="#fdfdfb"/>
+<text x="620" y="38" font-size="25" font-weight="700" fill="#1a1a1a" text-anchor="middle">鱼缸小卫士 · 摄像头方案成品效果（60×40×40 cm 缸）</text>
+<text x="620" y="62" font-size="13" fill="#666" text-anchor="middle">全低压 5V · 摄像头与电路在缸外 · 只有标定板贴内壁 · 线做滴水弯</text>
+
+<!-- ============ 鱼缸剖面 ============ -->
+<rect x="70" y="180" width="640" height="420" rx="6" fill="#eef6fb" stroke="#546e7a" stroke-width="3"/>
+<rect x="76" y="186" width="628" height="408" fill="#cfe4f2"/>
+<!-- 水面 -->
+<path d="M76 250 Q120 244 164 250 T252 250 T340 250 T428 250 T516 250 T604 250 T704 250" fill="none" stroke="#4aa3d8" stroke-width="2"/>
+<!-- 水草装饰 -->
+<path d="M120 594 Q110 520 130 460 M130 594 Q145 530 125 480" fill="none" stroke="#2e7d32" stroke-width="3" opacity="0.6"/>
+<path d="M640 594 Q650 530 630 470" fill="none" stroke="#388e3c" stroke-width="3" opacity="0.6"/>
+<!-- 底砂 -->
+<path d="M76 570 Q200 555 340 568 T704 566 L704 594 L76 594 Z" fill="#c9b896" opacity="0.7"/>
+
+<!-- 标定板（内壁，2x2 棋盘） -->
+<rect x="330" y="330" width="120" height="120" fill="#ffffff" stroke="#90a4ae" stroke-width="2" rx="2"/>
+<rect x="330" y="330" width="60" height="60" fill="#212121"/>
+<rect x="390" y="390" width="60" height="60" fill="#212121"/>
+<text x="390" y="472" font-size="12" fill="#37474f" text-anchor="middle">黑白标定板（内壁·塑封）</text>
+<text x="390" y="490" font-size="11" fill="#607d8b" text-anchor="middle">固定不动，不接触鱼</text>
+
+<!-- 摄像头（外壁，对准标定板） -->
+<rect x="352" y="120" width="76" height="52" rx="6" fill="#202024" stroke="#111" stroke-width="1"/>
+<circle cx="390" cy="146" r="16" fill="#0a0a0c" stroke="#5a5a62" stroke-width="2"/>
+<circle cx="390" cy="146" r="8" fill="#1c2a33"/>
+<text x="390" y="106" font-size="12" font-weight="600" fill="#333" text-anchor="middle">ESP32-CAM 摄像头</text>
+<text x="390" y="196" font-size="11" fill="#666" text-anchor="middle">外壁 · 距标定板 15–30cm</text>
+<!-- 遮光罩 -->
+<path d="M356 172 L344 200 M436 172 L448 200" fill="none" stroke="#424242" stroke-width="3"/>
+<text x="470" y="160" font-size="11" fill="#5F5E5A">黑卡纸遮光罩挡侧面灯</text>
+<!-- 视线示意 -->
+<path d="M390 178 L360 330 M390 178 L420 330 M390 178 L390 330" fill="none" stroke="#ef9f27" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+<!-- 加热棒 -->
+<rect x="616" y="300" width="14" height="200" rx="5" fill="#b0bec5" stroke="#78909c" stroke-width="1"/>
+<text x="640" y="400" font-size="11" fill="#5F5E5A">加热棒</text>
+
+<!-- ============ 缸上搁板 + 电子盒 ============ -->
+<rect x="70" y="120" width="240" height="14" rx="2" fill="#d7ccc8"/>
+<text x="190" y="114" font-size="11" fill="#795548" text-anchor="middle">搁板（缸外，高于水面）</text>
+<rect x="96" y="48" width="188" height="70" rx="8" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5"/>
+<text x="190" y="74" font-size="13" font-weight="600" fill="#085041" text-anchor="middle">电子盒 5V</text>
+<text x="190" y="94" font-size="11" fill="#0f6e56" text-anchor="middle">ESP32-CAM + 电源</text>
+<text x="190" y="110" font-size="10" fill="#5f5e5a" text-anchor="middle">不进缸盖</text>
+<!-- 滴水弯 -->
+<path d="M190 118 L190 132 Q200 140 190 148 L190 172" fill="none" stroke="#1565c0" stroke-width="2"/>
+<text x="220" y="156" font-size="10" fill="#1565c0">滴水弯</text>
+<!-- 供电线 -->
+<path d="M284 82 L310 82 L310 120" fill="none" stroke="#d32f2f" stroke-width="2"/>
+<text x="318" y="100" font-size="10" fill="#d32f2f">5V≥1A</text>
+
+<!-- 蜂鸣器 -->
+<circle cx="300" cy="176" r="18" fill="#ffecb3" stroke="#f9a825" stroke-width="1.5"/>
+<text x="300" y="181" font-size="11" fill="#5d4a00" text-anchor="middle">鸣</text>
+<path d="M300 158 L300 134" fill="none" stroke="#ef6c00" stroke-width="2"/>
+<text x="330" y="180" font-size="10" fill="#854f0b">蜂鸣器（IO12）</text>
+
+<!-- ============ 手机 ============ -->
+<rect x="780" y="180" width="320" height="560" rx="28" fill="#263238" stroke="#111" stroke-width="2"/>
+<rect x="792" y="200" width="296" height="520" rx="18" fill="#ffffff"/>
+<rect x="880" y="206" width="120" height="6" rx="3" fill="#37474f"/>
+<!-- 网页内容 -->
+<text x="940" y="252" font-size="15" font-weight="600" fill="#1a1a1a" text-anchor="middle">鱼缸小卫士 · 摄像头浑浊度</text>
+<text x="940" y="312" font-size="48" font-weight="600" fill="#1D9E75" text-anchor="middle">0%</text>
+<text x="940" y="338" font-size="13" fill="#1D9E75" text-anchor="middle">正常</text>
+<line x1="812" y1="360" x2="1068" y2="360" stroke="#e0e0e0" stroke-width="1"/>
+<text x="812" y="386" font-size="12" fill="#333">当前对比度</text><text x="1068" y="386" font-size="12" fill="#333" text-anchor="end">0.7234</text>
+<text x="812" y="412" font-size="12" fill="#333">清水基线</text><text x="1068" y="412" font-size="12" fill="#333" text-anchor="end">0.7301</text>
+<text x="812" y="438" font-size="12" fill="#333">报警阈值</text><text x="1068" y="438" font-size="12" fill="#333" text-anchor="end">低于基线 20%</text>
+<!-- 取景框示意 -->
+<rect x="812" y="462" width="256" height="150" fill="#f5f5f5" stroke="#ddd"/>
+<rect x="870" y="490" width="50" height="50" fill="#212121"/>
+<rect x="920" y="490" width="50" height="50" fill="#fafafa"/>
+<rect x="870" y="540" width="50" height="50" fill="#fafafa"/>
+<rect x="920" y="540" width="50" height="50" fill="#212121"/>
+<rect x="868" y="488" width="54" height="54" fill="none" stroke="#1D9E75" stroke-width="2"/>
+<rect x="918" y="538" width="54" height="54" fill="none" stroke="#1D9E75" stroke-width="2"/>
+<rect x="918" y="488" width="54" height="54" fill="none" stroke="#c0392b" stroke-width="2"/>
+<rect x="868" y="538" width="54" height="54" fill="none" stroke="#c0392b" stroke-width="2"/>
+<text x="940" y="632" font-size="11" fill="#666" text-anchor="middle">绿框＝白块　红框＝黑块</text>
+<rect x="812" y="654" width="256" height="32" rx="6" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1"/>
+<text x="940" y="675" font-size="12" fill="#085041" text-anchor="middle">存为基线</text>
+<rect x="812" y="694" width="256" height="20" rx="4" fill="#fafafa"/>
+<text x="940" y="708" font-size="10" fill="#888" text-anchor="middle">手机连 FishGuardCAM → 192.168.4.1</text>
+
+<!-- 连线：摄像头到盒子 -->
+<path d="M430 120 L470 120 L470 90 L284 90" fill="none" stroke="#1565c0" stroke-width="2"/>
+<text x="490" y="86" font-size="10" fill="#1565c0">网线/USB 延长线走搁板</text>
+
+<!-- 底部说明 -->
+<rect x="70" y="640" width="640" height="220" rx="10" fill="#ffffff" stroke="#dcdcd8" stroke-width="1"/>
+<text x="90" y="672" font-size="15" font-weight="600" fill="#333">成品清单（缸外部分）</text>
+<text x="90" y="700" font-size="12" fill="#555">① 摄像头固定于外壁，正对内壁标定板；黑卡纸遮光罩挡侧面灯</text>
+<text x="90" y="726" font-size="12" fill="#555">② 标定板贴内壁水中层，塑封防水，固定不动</text>
+<text x="90" y="752" font-size="12" fill="#555">③ 电子盒放缸上搁板，5V 独立供电，所有线留滴水弯</text>
+<text x="90" y="778" font-size="12" fill="#555">④ 蜂鸣器每 2 秒响 0.2 秒（浑浊持续 10 分钟后触发）</text>
+<text x="90" y="804" font-size="12" fill="#555">⑤ 手机连 AP 看数值、取景框、点"存为基线"</text>
+<text x="90" y="838" font-size="11" fill="#993C1D">注意：标定板贴外壁会测到玻璃反射，读数必错；摄像头或标定板移动一次就要重新校准。</text>
+</svg>
+</div>
+</body>
+</html>

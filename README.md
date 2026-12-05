@@ -35,6 +35,10 @@
 | [turbidity_test.ino](fish-guard/arduino/turbidity_test/turbidity_test.ino) | 浑浊度光学方案独立测试程序 |
 | [鱼缸小卫士-纯面包板浑浊度.md](fish-guard/鱼缸小卫士-纯面包板浑浊度.md) | 不用 Arduino 的浑浊度阈值报警版 |
 | [浑浊度电路图.html](fish-guard/浑浊度电路图.html) | LM393 浑浊度检测电路图 |
+| [鱼缸小卫士-摄像头浑浊度.md](fish-guard/鱼缸小卫士-摄像头浑浊度.md) | ESP32-CAM 摄像头版：贴黑白标定板，手机看数值和取景，不受缸宽光程限制 |
+| [esp32cam_turbidity.ino](fish-guard/arduino/esp32cam_turbidity/esp32cam_turbidity.ino) | 摄像头方案主程序（AP 模式 + 锁曝光 + 对比度算法） |
+| [ESP32-CAM接线图.html](fish-guard/ESP32-CAM接线图.html) | 烧录接线（USB-TTL ↔ 模块）+ 运行接线（电源 + 蜂鸣器） |
+| [摄像头方案-成品效果图.html](fish-guard/摄像头方案-成品效果图.html) | 60cm 缸的实际安装效果：摄像头、标定板、电子盒、手机界面 |
 
 ## 目录结构
 
@@ -54,12 +58,17 @@ learnee/
 └── fish-guard/                     # 鱼缸小卫士（水质监测与报警器）
     ├── 鱼缸小卫士-施工文档.md
     ├── 鱼缸小卫士-纯面包板浑浊度.md
+    ├── 鱼缸小卫士-摄像头浑浊度.md
+    ├── ESP32-CAM接线图.html
+    ├── 摄像头方案-成品效果图.html
     ├── 浑浊度电路图.html
     └── arduino/
         ├── fish_guard/
         │   └── fish_guard.ino
-        └── turbidity_test/
-            └── turbidity_test.ino
+        ├── turbidity_test/
+        │   └── turbidity_test.ino
+        └── esp32cam_turbidity/
+            └── esp32cam_turbidity.ino
 ```
 
 ## 安全提示
