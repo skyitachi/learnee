@@ -1,0 +1,44 @@
+esp32-voice-toy/.gitignore
+  h_5a1c62fd74efa2 1-11
+esp32-voice-toy/README.md
+  h_5a1c62fd74efa2 1-137
+esp32-voice-toy/docs/DESIGN.md
+  h_5a1c62fd74efa2 1-413
+esp32-voice-toy/docs/M1接线图.html
+  h_5a1c62fd74efa2 1-196
+esp32-voice-toy/firmware/CMakeLists.txt
+  h_5a1c62fd74efa2 1-3
+esp32-voice-toy/firmware/main/CMakeLists.txt
+  h_5a1c62fd74efa2 1-2
+esp32-voice-toy/firmware/main/Kconfig.projbuild
+  h_5a1c62fd74efa2 1-28
+esp32-voice-toy/firmware/main/asr_client.c
+  h_5a1c62fd74efa2 1-130
+esp32-voice-toy/firmware/main/asr_client.h
+  h_5a1c62fd74efa2 1-11
+esp32-voice-toy/firmware/main/audio.c
+  h_5a1c62fd74efa2 1-153
+esp32-voice-toy/firmware/main/audio.h
+  h_5a1c62fd74efa2 1-24
+esp32-voice-toy/firmware/main/board.h
+  h_5a1c62fd74efa2 1-17
+esp32-voice-toy/firmware/main/main.c
+  h_5a1c62fd74efa2 1-173
+esp32-voice-toy/firmware/sdkconfig.defaults
+  h_5a1c62fd74efa2 1-9
+esp32-voice-toy/server/app.py
+  h_5a1c62fd74efa2 1-70
+esp32-voice-toy/server/requirements.txt
+  h_5a1c62fd74efa2 1-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b743b7490de4f39b41659610b5937f00754671b5",
+  "prompts": {},
+  "humans": {
+    "h_5a1c62fd74efa2": {
+      "author": "skyitachi <skbysp@gmail.com>"
+    }
+  }
+}
