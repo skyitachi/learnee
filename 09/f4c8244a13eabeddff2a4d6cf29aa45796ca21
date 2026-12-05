@@ -1,0 +1,22 @@
+README.md
+  h_5a1c62fd74efa2 38-41,61-63,68-71
+fish-guard/ESP32-CAM接线图.html
+  h_5a1c62fd74efa2 1-103
+fish-guard/arduino/esp32cam_turbidity/esp32cam_turbidity.ino
+  h_5a1c62fd74efa2 1-381
+fish-guard/摄像头方案-成品效果图.html
+  h_5a1c62fd74efa2 1-117
+fish-guard/鱼缸小卫士-摄像头浑浊度.md
+  h_5a1c62fd74efa2 1-191
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "09f4c8244a13eabeddff2a4d6cf29aa45796ca21",
+  "prompts": {},
+  "humans": {
+    "h_5a1c62fd74efa2": {
+      "author": "skyitachi <skbysp@gmail.com>"
+    }
+  }
+}
