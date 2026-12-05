@@ -12,11 +12,27 @@ menu "语音玩具 M1 配置"
         help
             WiFi 密码。留空则连接开放网络。
 
+    config ASR_DIRECT_MODE
+        bool "直连 DeepSeek 公网（跳过本地代理）"
+        default y
+        help
+            打开时固件直接向 api.deepseek.com 发 HTTPS 请求，不需要运行 Python 代理。
+            API Key 会编译进固件二进制，只能用 esptool 读出 flash 的人拿到。
+            仅用于个人玩具、固件不分发的情况；送人或量产请关闭此选项并改用代理。
+
+    config DEEPSEEK_API_KEY
+        string "DeepSeek API Key（直连模式专用）"
+        default ""
+        help
+            格式 sk-xxxx。留空会在运行时报错，请求返回 401。
+            注意：此密钥会明文编译进固件，请勿用于会对外分发的设备。
+
     config ASR_SERVER_URL
-        string "ASR 代理地址"
+        string "ASR 代理地址（直连关闭时生效）"
         default "http://192.168.1.100:8000/asr"
         help
             代理服务的 /asr 接口完整 URL。开发期填运行代理的电脑在局域网中的 IP。
+            仅在上面「直连 DeepSeek 公网」关闭时使用。
 
     config MAX_RECORD_SECONDS
         int "最长录音秒数"

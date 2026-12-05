@@ -6,9 +6,16 @@
 #include "esp_log.h"
 #include "esp_heap_caps.h"
 #include "esp_http_client.h"
+#include "esp_crt_bundle.h"
 #include "cJSON.h"
 
 #include "asr_client.h"
+
+#ifdef CONFIG_ASR_DIRECT_MODE
+#define ASR_URL "https://api.deepseek.com/v1/tools/asr"
+#else
+#define ASR_URL CONFIG_ASR_SERVER_URL
+#endif
 
 #define BOUNDARY "----ESP32VoiceToyBoundary7d1a"
 #define RESP_CAP 4096
@@ -47,12 +54,16 @@ int asr_post(const uint8_t *wav, size_t wav_len,
     memcpy(multipart + head_len + wav_len, tail_fmt, tail_len);
 
     esp_http_client_config_t cfg = {
-        .url = CONFIG_ASR_SERVER_URL,
+        .url = ASR_URL,
         .method = HTTP_METHOD_POST,
         .timeout_ms = 60000,
         .buffer_size = 2048,
         .buffer_size_tx = 4096,
         .is_async = false,
+#ifdef CONFIG_ASR_DIRECT_MODE
+        /* 直连公网：用 CA 证书 bundle 校验服务端，防止中间人攻击 */
+        .crt_bundle_attach = esp_crt_bundle_attach,
+#endif
     };
     client = esp_http_client_init(&cfg);
     if (client == NULL) {
@@ -64,9 +75,13 @@ int asr_post(const uint8_t *wav, size_t wav_len,
     snprintf(content_type, sizeof(content_type),
              "multipart/form-data; boundary=%s", BOUNDARY);
     esp_http_client_set_header(client, "Content-Type", content_type);
+#ifdef CONFIG_ASR_DIRECT_MODE
+    esp_http_client_set_header(client, "Authorization",
+                               "Bearer " CONFIG_DEEPSEEK_API_KEY);
+#endif
     esp_http_client_set_post_field(client, multipart, (int)body_len);
 
-    ESP_LOGI(TAG, "POST %s (%u 字节)", CONFIG_ASR_SERVER_URL, (unsigned)body_len);
+    ESP_LOGI(TAG, "POST %s (%u 字节)", ASR_URL, (unsigned)body_len);
     esp_err_t err = esp_http_client_perform(client);
     if (err != ESP_OK) {
         ESP_LOGE(TAG, "HTTP 请求失败: %s", esp_err_to_name(err));

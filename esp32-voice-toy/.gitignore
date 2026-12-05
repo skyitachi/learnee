@@ -3,9 +3,11 @@ __pycache__/
 *.pyc
 .venv/
 
-# ESP-IDF 编译产物
-firmware/build/
-firmware/sdkconfig
-firmware/sdkconfig.old
-firmware/managed_components/
-firmware/dependencies.lock
+# ESP-IDF 编译产物（对所有工程递归生效）
+**/build/
+**/managed_components/
+**/dependencies.lock
+
+# 本地配置含明文 Key / WiFi 密码，永不提交
+**/sdkconfig
+**/sdkconfig.old

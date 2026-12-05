@@ -11,6 +11,9 @@
 #include "esp_wifi.h"
 #include "nvs_flash.h"
 #include "driver/gpio.h"
+#ifdef CONFIG_ASR_DIRECT_MODE
+#include "esp_sntp.h"
+#endif
 
 #include "board.h"
 #include "audio.h"
@@ -83,6 +86,30 @@ static bool wait_for_ip(void)
     return true;
 }
 
+#ifdef CONFIG_ASR_DIRECT_MODE
+/* HTTPS 证书校验依赖正确时间：ESP32 断电后时钟从 2016 年起，必须先 NTP 对时 */
+static void start_time_sync(void)
+{
+    esp_sntp_setoperatingmode(ESP_SNTP_OPMODE_POLL);
+    esp_sntp_setservername(0, "ntp.aliyun.com");
+    esp_sntp_setservername(1, "pool.ntp.org");
+    esp_sntp_init();
+    ESP_LOGI(TAG, "NTP 对时已启动");
+}
+
+static bool wait_for_time_sync(void)
+{
+    int64_t start = esp_timer_get_time();
+    while (sntp_get_sync_status() != SNTP_SYNC_STATUS_COMPLETED) {
+        if (esp_timer_get_time() - start > 15000000LL) {  /* 15 秒 */
+            return false;
+        }
+        vTaskDelay(pdMS_TO_TICKS(500));
+    }
+    return true;
+}
+#endif
+
 static void ptt_init(void)
 {
     gpio_config_t io = {
@@ -107,7 +134,14 @@ void app_main(void)
     ESP_LOGI(TAG, "=== ESP32 语音玩具 M1 ===");
     ESP_LOGI(TAG, "Mic: SCK=GPIO%d WS=GPIO%d SD=GPIO%d", PIN_MIC_SCK, PIN_MIC_WS, PIN_MIC_SD);
     ESP_LOGI(TAG, "PTT: GPIO%d (低电平有效)", PIN_PTT);
-    ESP_LOGI(TAG, "ASR: %s", CONFIG_ASR_SERVER_URL);
+#ifdef CONFIG_ASR_DIRECT_MODE
+    ESP_LOGI(TAG, "ASR: 直连 DeepSeek 公网");
+    if (strlen(CONFIG_DEEPSEEK_API_KEY) == 0) {
+        ESP_LOGE(TAG, "API Key 未配置！请运行 idf.py menuconfig 填写 DEEPSEEK_API_KEY。");
+    }
+#else
+    ESP_LOGI(TAG, "ASR: 代理 %s", CONFIG_ASR_SERVER_URL);
+#endif
 
     ptt_init();
     audio_init();
@@ -117,6 +151,14 @@ void app_main(void)
         ESP_LOGE(TAG, "WiFi 连接超时。请检查 SSID/密码，或运行 idf.py menuconfig 修改。");
         ESP_LOGE(TAG, "M1 需要联网才能做语音识别。");
     } else {
+#ifdef CONFIG_ASR_DIRECT_MODE
+        start_time_sync();
+        if (!wait_for_time_sync()) {
+            ESP_LOGW(TAG, "NTP 对时超时，HTTPS 证书校验可能失败（仍会尝试请求）。");
+        } else {
+            ESP_LOGI(TAG, "时间同步完成");
+        }
+#endif
         ESP_LOGI(TAG, "就绪：按住 GPIO%d 按钮说话，松开后上传识别。", PIN_PTT);
     }
 

@@ -1,2 +1,3 @@
 idf_component_register(SRCS "main.c" "audio.c" "asr_client.c"
+                       PRIV_REQUIRES esp_http_client esp_wifi esp_netif nvs_flash esp_driver_i2s esp_driver_gpio esp_timer mbedtls
                        INCLUDE_DIRS ".")
