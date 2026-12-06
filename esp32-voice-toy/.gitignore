@@ -11,3 +11,6 @@ __pycache__/
 # 本地配置含明文 Key / WiFi 密码，永不提交
 **/sdkconfig
 **/sdkconfig.old
+
+# 编辑器缓存
+.cache/

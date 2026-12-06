@@ -49,9 +49,9 @@ void audio_init(void)
     }
     ESP_LOGI(TAG, "录音缓冲 %u 字节（PSRAM）", (unsigned)s_buf_cap);
 
+    /* 用 ESP-IDF 默认 DMA 配置。手设 dma_frame_num=1024 会被驱动调成 1023，
+     * 导致 i2s_channel_read() 一直超时读不到数据（mic_test 已验证）。 */
     i2s_chan_config_t chan_cfg = I2S_CHANNEL_DEFAULT_CONFIG(I2S_NUM_0, I2S_ROLE_MASTER);
-    chan_cfg.dma_desc_num = 8;
-    chan_cfg.dma_frame_num = 1024;
     ESP_ERROR_CHECK(i2s_new_channel(&chan_cfg, NULL, &s_rx_handle));
 
     /* INMP441 是标准 Philips I2S，L/R 接地时数据在左声道。

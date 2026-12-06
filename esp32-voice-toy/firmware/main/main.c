@@ -18,6 +18,7 @@
 #include "board.h"
 #include "audio.h"
 #include "asr_client.h"
+#include "llm_client.h"
 
 #define WIFI_CONNECT_TIMEOUT_MS 30000
 
@@ -124,6 +125,10 @@ static void ptt_init(void)
 
 void app_main(void)
 {
+    /* printf 输出默认带缓冲，>>> 状态行可能卡在缓冲里刷不到串口；
+     * 设为无缓冲，保证按键/录音/识别/回答各行实时可见。 */
+    setvbuf(stdout, NULL, _IONBF, 0);
+
     esp_err_t err = nvs_flash_init();
     if (err == ESP_ERR_NVS_NO_FREE_PAGES || err == ESP_ERR_NVS_NEW_VERSION_FOUND) {
         ESP_ERROR_CHECK(nvs_flash_erase());
@@ -165,7 +170,9 @@ void app_main(void)
     bool prev_pressed = false;
     bool recording = false;
     int64_t press_start_us = 0;
-    char asr_text[1024];
+    /* 静态区，不占 main task 栈；sizeof 仍为数组长度 */
+    static char asr_text[1024];
+    static char llm_answer[512];
 
     for (;;) {
         bool pressed = (gpio_get_level(PIN_PTT) == PTT_ACTIVE_LEVEL);
@@ -202,6 +209,17 @@ void app_main(void)
                                  asr_text, sizeof(asr_text), &duration_ms) == 0) {
                         printf(">>> 识别结果: %s\n", asr_text);
                         printf(">>> 音频时长: %d ms\n", duration_ms);
+
+                        /* 识别文字交给 DeepSeek，把回答打到串口（暂不做 TTS） */
+                        printf(">>> 请求 DeepSeek 回答中...\n");
+                        int64_t t0 = esp_timer_get_time();
+                        if (llm_client_ask(asr_text, llm_answer, sizeof(llm_answer)) == 0) {
+                            printf(">>> DeepSeek 回答: %s\n", llm_answer);
+                            printf(">>> LLM 耗时: %d ms\n",
+                                   (int)((esp_timer_get_time() - t0) / 1000));
+                        } else {
+                            printf(">>> LLM 请求失败，请查看上面的日志\n");
+                        }
                     } else {
                         printf(">>> 识别失败，请查看上面的日志\n");
                     }
