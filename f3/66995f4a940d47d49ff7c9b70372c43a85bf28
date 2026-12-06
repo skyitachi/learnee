@@ -1,0 +1,22 @@
+esp32-voice-toy/docs/M1接线图.html
+  h_5a1c62fd74efa2 5,195-302
+esp32-voice-toy/examples/amp_test/CMakeLists.txt
+  h_5a1c62fd74efa2 1-4
+esp32-voice-toy/examples/amp_test/main/CMakeLists.txt
+  h_5a1c62fd74efa2 1-3
+esp32-voice-toy/examples/amp_test/main/main.c
+  h_5a1c62fd74efa2 1-117
+esp32-voice-toy/examples/amp_test/sdkconfig.defaults
+  h_5a1c62fd74efa2 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f366995f4a940d47d49ff7c9b70372c43a85bf28",
+  "prompts": {},
+  "humans": {
+    "h_5a1c62fd74efa2": {
+      "author": "skyitachi <skbysp@gmail.com>"
+    }
+  }
+}
