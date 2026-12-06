@@ -1,0 +1,14 @@
+esp32-voice-toy/docs/M1接线图.html
+  h_5a1c62fd74efa2 203,238,265-271,281,299,301,307-308
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "639c81870af7bf4c2e2efc88357d58222f77c273",
+  "prompts": {},
+  "humans": {
+    "h_5a1c62fd74efa2": {
+      "author": "skyitachi <skbysp@gmail.com>"
+    }
+  }
+}
