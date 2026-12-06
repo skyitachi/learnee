@@ -200,7 +200,7 @@
 <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#6B2D91"/></marker>
 </defs>
 <text x="640" y="40" font-size="25" font-weight="700" fill="#1a1a1a" text-anchor="middle">ESP32 语音玩具 · M2 功放接线（MAX98357A + 喇叭）</text>
-<text x="640" y="66" font-size="13" fill="#666" text-anchor="middle">功放走 I2S1 TX（与麦克风 I2S0 RX 分开）；深紫＝本页新增接线，浅灰＝M1 已接的线</text>
+<text x="640" y="66" font-size="13" fill="#666" text-anchor="middle">功放走 I2S1 TX（与麦克风 I2S0 RX 分开）；5V 独立供电、仅共地；深紫＝信号线，浅灰＝M1 已接的线</text>
 <rect x="28" y="88" width="1224" height="780" rx="12" fill="#ffffff" stroke="#dcdcd8" stroke-width="1"/>
 <text x="52" y="122" font-size="17" font-weight="700" fill="#6B2D91">M2 新增：功放 3 根信号线 + 5V 供电 + 喇叭</text>
 
@@ -235,7 +235,7 @@
 <circle cx="400" cy="640" r="6" fill="#6B2D91"/><text x="386" y="644" font-size="11" font-weight="700" fill="#6B2D91" text-anchor="end">18·12 BCLK</text>
 <circle cx="400" cy="665" r="6" fill="#6B2D91"/><text x="386" y="669" font-size="11" font-weight="700" fill="#6B2D91" text-anchor="end">19·13 LRC</text>
 <circle cx="400" cy="690" r="6" fill="#6B2D91"/><text x="386" y="694" font-size="11" font-weight="700" fill="#6B2D91" text-anchor="end">20·14 DIN</text>
-<circle cx="400" cy="715" r="6" fill="#d32f2f"/><text x="386" y="719" font-size="11" font-weight="700" fill="#d32f2f" text-anchor="end">21·5V</text>
+<circle cx="400" cy="715" r="4" fill="#ccc"/><text x="386" y="719" font-size="11" fill="#bbb" text-anchor="end">21·5V（实测无电压，弃用）</text>
 <circle cx="400" cy="740" r="5" fill="#1565c0"/><text x="386" y="744" font-size="11" font-weight="600" fill="#1565c0" text-anchor="end">22·GND</text>
 
 <!-- J3 右排淡灰 -->
@@ -262,6 +262,13 @@
 <circle cx="760" cy="715" r="4" fill="#999"/><text x="774" y="719" font-size="11" fill="#888">21·G</text>
 <circle cx="760" cy="740" r="4" fill="#999"/><text x="774" y="744" font-size="11" fill="#888">22·G</text>
 
+<!-- 外部 5V 电源（独立供电） -->
+<rect x="60" y="570" width="240" height="110" rx="10" fill="#fff4e5" stroke="#D85A30" stroke-width="1.2"/>
+<text x="180" y="600" font-size="14" font-weight="700" fill="#712B13" text-anchor="middle">外部 5V 电源</text>
+<text x="180" y="622" font-size="11" fill="#993C1D" text-anchor="middle">充电头 5V/2A + USB 线</text>
+<text x="180" y="642" font-size="11" fill="#993C1D" text-anchor="middle">红 = 5V，黑 = GND</text>
+<circle cx="300" cy="600" r="6" fill="#d32f2f"/>
+<circle cx="300" cy="660" r="6" fill="#1565c0"/>
 <!-- MAX98357A 模块 -->
 <rect x="960" y="230" width="270" height="420" rx="10" fill="#f3eafb" stroke="#6B2D91" stroke-width="1.2"/>
 <text x="1095" y="262" font-size="15" font-weight="700" fill="#49178A" text-anchor="middle">MAX98357A</text>
@@ -271,7 +278,7 @@
 <circle cx="960" cy="400" r="6" fill="#6B2D91"/><text x="974" y="404" font-size="11" font-weight="600" fill="#49178A">BCLK → GPIO12</text>
 <circle cx="960" cy="435" r="6" fill="#6B2D91"/><text x="974" y="439" font-size="11" font-weight="600" fill="#49178A">LRC → GPIO13</text>
 <circle cx="960" cy="470" r="6" fill="#6B2D91"/><text x="974" y="474" font-size="11" font-weight="600" fill="#49178A">DIN → GPIO14</text>
-<circle cx="960" cy="530" r="6" fill="#d32f2f"/><text x="974" y="534" font-size="11" font-weight="600" fill="#c62828">VIN → 5V（勿接 3V3）</text>
+<circle cx="960" cy="530" r="6" fill="#d32f2f"/><text x="974" y="534" font-size="11" font-weight="600" fill="#c62828">VIN → 外部独立 5V</text>
 <circle cx="960" cy="565" r="6" fill="#1565c0"/><text x="974" y="569" font-size="11" font-weight="600" fill="#1565c0">GND</text>
 <text x="974" y="605" font-size="10.5" fill="#6B2D91">SD / GAIN：多数模块悬空即可</text>
 <text x="974" y="625" font-size="10.5" fill="#6B2D91">SD 不响时再试接 VIN</text>
@@ -289,15 +296,16 @@
 <path d="M405 640 C600 640 700 400 955 400" fill="none" stroke="#6B2D91" stroke-width="2.5"/>
 <path d="M405 665 C620 665 720 435 955 435" fill="none" stroke="#6B2D91" stroke-width="2.5"/>
 <path d="M405 690 C640 690 740 470 955 470" fill="none" stroke="#6B2D91" stroke-width="2.5"/>
-<path d="M405 715 C700 715 820 530 955 530" fill="none" stroke="#d32f2f" stroke-width="2.5"/>
+<path d="M306 600 C600 600 800 530 955 530" fill="none" stroke="#d32f2f" stroke-width="2.5"/>
 <path d="M405 740 C750 740 850 565 955 565" fill="none" stroke="#1565c0" stroke-width="2.5"/>
+<path d="M306 660 C600 660 800 578 955 565" fill="none" stroke="#1565c0" stroke-width="2" stroke-dasharray="6,4"/>
 <!-- 功放到喇叭（示意） -->
 <path d="M1095 650 L1095 695" fill="none" stroke="#993C1D" stroke-width="2.5" marker-end="url(#arrow)"/>
 
 <!-- 说明条 -->
 <rect x="90" y="810" width="1100" height="46" rx="8" fill="#F3EAFB" stroke="#6B2D91" stroke-width="0.8"/>
-<text x="110" y="832" font-size="12" fill="#49178A">① 3 根信号线：GPIO12=BCLK、GPIO13=LRC、GPIO14=DIN；VIN 必须取 J1-21 的 5V，GND 与 ESP32 共地。</text>
-<text x="110" y="848" font-size="12" fill="#49178A">② 喇叭螺丝端子 + / − 都是功放主动输出，均不可接 GND，也不可互碰，否则输出级短路烧芯片。</text>
+<text x="110" y="832" font-size="12" fill="#49178A">① 3 根信号线：GPIO12=BCLK、GPIO13=LRC、GPIO14=DIN；VIN 取外部独立 5V（充电头 + USB 线）。</text>
+<text x="110" y="848" font-size="12" fill="#49178A">② 共地：外部电源 GND、功放 GND、ESP32 GND（J1-22）三者相连；喇叭两端均不可接 GND。</text>
 </svg>
 </div>
 </body>
