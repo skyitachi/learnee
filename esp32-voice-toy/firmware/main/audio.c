@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#include <math.h>
 
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -137,8 +138,22 @@ size_t audio_record_finish(void)
     h.data_size = s_written;
     memcpy(s_buf, &h, WAV_HEADER_SIZE);
 
-    ESP_LOGI(TAG, "录音结束: %u 字节 PCM, %.1f 秒",
-             (unsigned)s_written, (float)s_written / (SAMPLE_RATE_HZ * 2));
+    /* 音量诊断：判断录音里到底有没有采到人声
+     * 参考（mic_test 实测）：安静底噪 RMS≈150~250，说话时 RMS 上千、峰值几千~上万 */
+    uint64_t sum_sq = 0;
+    int16_t peak = 0;
+    size_t samples = s_written / 2;
+    const int16_t *pcm = (const int16_t *)(s_buf + WAV_HEADER_SIZE);
+    for (size_t i = 0; i < samples; i++) {
+        int32_t v = pcm[i];
+        sum_sq += (uint64_t)(v * v);
+        int16_t av = v < 0 ? (int16_t)-v : v;
+        if (av > peak) peak = av;
+    }
+    uint32_t rms = samples ? (uint32_t)sqrtf((float)((double)sum_sq / samples)) : 0;
+    ESP_LOGI(TAG, "录音结束: %u 字节 PCM, %.1f 秒 | 音量诊断 RMS=%u 峰值=%d",
+             (unsigned)s_written, (float)s_written / (SAMPLE_RATE_HZ * 2),
+             (unsigned)rms, (int)peak);
     return WAV_HEADER_SIZE + s_written;
 }
 

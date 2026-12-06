@@ -19,6 +19,7 @@
 #include "audio.h"
 #include "asr_client.h"
 #include "llm_client.h"
+#include "tts_client.h"
 
 #define WIFI_CONNECT_TIMEOUT_MS 30000
 
@@ -150,6 +151,7 @@ void app_main(void)
 
     ptt_init();
     audio_init();
+    tts_client_init();
     wifi_init_sta();
 
     if (!wait_for_ip()) {
@@ -210,13 +212,21 @@ void app_main(void)
                         printf(">>> 识别结果: %s\n", asr_text);
                         printf(">>> 音频时长: %d ms\n", duration_ms);
 
-                        /* 识别文字交给 DeepSeek，把回答打到串口（暂不做 TTS） */
+                        /* 识别文字交给 DeepSeek，回答打到串口并播报 */
                         printf(">>> 请求 DeepSeek 回答中...\n");
                         int64_t t0 = esp_timer_get_time();
                         if (llm_client_ask(asr_text, llm_answer, sizeof(llm_answer)) == 0) {
                             printf(">>> DeepSeek 回答: %s\n", llm_answer);
                             printf(">>> LLM 耗时: %d ms\n",
                                    (int)((esp_timer_get_time() - t0) / 1000));
+
+                            /* TTS 合成并播放（同步阻塞到播完） */
+                            printf(">>> 语音播报中...\n");
+                            if (tts_client_speak(llm_answer) == 0) {
+                                printf(">>> 播报完成\n");
+                            } else {
+                                printf(">>> TTS 失败，请查看上面的日志\n");
+                            }
                         } else {
                             printf(">>> LLM 请求失败，请查看上面的日志\n");
                         }
