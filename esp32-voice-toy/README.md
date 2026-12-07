@@ -3,6 +3,7 @@
 ## 当前进度
 
 - [x] 详细设计文档：`docs/DESIGN.md`
+- [x] 便携化改造方案：`docs/PORTABLE.md`
 - [x] M1 接线图（含官方 J1/J3 完整引脚）：`docs/M1接线图.html`
 - [x] M1 固件框架：`firmware/`
 - [x] M1 最小代理：`server/`
