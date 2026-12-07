@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>Scratch 街机 · 接线图</title>
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #fdfdfb; }
+  .sheet { display: flex; justify-content: center; padding: 20px 0; }
+  svg { display: block; background: #fdfdfb; }
+</style>
+</head>
+<body>
+<div class="sheet">
+<svg width="1040" height="830" viewBox="0 0 1040 830" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">
+  <rect x="0" y="0" width="1040" height="830" fill="#fdfdfb"/>
+
+  <!-- 标题 -->
+  <text x="520" y="38" font-size="23" font-weight="700" text-anchor="middle" fill="#1a1a1a">Scratch 街机掌机 · 接线图（ESP32-S3 · 官方 LITE 默认 GPIO）</text>
+  <text x="520" y="62" font-size="13" text-anchor="middle" fill="#666">所有 GND 必须共地；屏幕与功放用 3.3V；按键一端接 GPIO、一端统一接 GND</text>
+
+  <!-- 图例 -->
+  <g font-size="12.5" fill="#333">
+    <line x1="285" y1="88" x2="325" y2="88" stroke="#d32f2f" stroke-width="3"/><text x="331" y="92">电源 3.3V</text>
+    <line x1="440" y1="88" x2="480" y2="88" stroke="#1565c0" stroke-width="3"/><text x="486" y="92">GND（共地）</text>
+    <line x1="600" y1="88" x2="640" y2="88" stroke="#2e7d32" stroke-width="2.5"/><text x="646" y="92">SPI / 信号线</text>
+    <line x1="770" y1="88" x2="810" y2="88" stroke="#ef6c00" stroke-width="2.5"/><text x="816" y="92">按键（内部上拉，按下接地）</text>
+  </g>
+
+  <!-- 供电说明条 -->
+  <rect x="60" y="110" width="920" height="56" rx="8" fill="#fff8e1" stroke="#f9a825" stroke-width="1.2"/>
+  <text x="80" y="133" font-size="13.5" font-weight="700" fill="#8d6e00">供电链路</text>
+  <text x="80" y="154" font-size="12.5" fill="#5d4037">验证阶段：USB 5V → 开发板板载 LDO → 3.3V 给屏幕/功放　｜　便携阶段：3.7V 锂电 → IP5306/TP4056 充电管理 → 3.3V LDO → 系统。整板共地。</text>
+
+  <!-- ============ 屏幕模块 ============ -->
+  <rect x="60" y="200" width="300" height="400" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="210" y="228" font-size="16" font-weight="700" text-anchor="middle" fill="#1b5e20">2.0 寸 SPI TFT 彩屏</text>
+  <text x="210" y="250" font-size="12" text-anchor="middle" fill="#2e7d32">320×240 · 16 位色 · ST7789 / ILI9341</text>
+
+  <g font-size="13" fill="#1b5e20">
+    <text x="80" y="285" font-weight="700">引脚</text>
+    <text x="340" y="285" font-weight="700" text-anchor="end">接 ESP32-S3</text>
+  </g>
+  <g font-size="13" fill="#333">
+    <text x="80" y="315">BLK（背光）</text><text x="340" y="315" text-anchor="end" fill="#2e7d32">GPIO21</text>
+    <text x="80" y="351">SCK / CLK</text><text x="340" y="351" text-anchor="end" fill="#2e7d32">GPIO12</text>
+    <text x="80" y="387">MOSI / DIN</text><text x="340" y="387" text-anchor="end" fill="#2e7d32">GPIO11</text>
+    <text x="80" y="423">CS（片选）</text><text x="340" y="423" text-anchor="end" fill="#2e7d32">GPIO10</text>
+    <text x="80" y="459">DC（数据/命令）</text><text x="340" y="459" text-anchor="end" fill="#2e7d32">GPIO45</text>
+    <text x="80" y="495">RST（复位）</text><text x="340" y="495" text-anchor="end" fill="#2e7d32">GPIO46</text>
+    <text x="80" y="531">VCC</text><text x="340" y="531" text-anchor="end" fill="#d32f2f">3.3V</text>
+    <text x="80" y="567">GND</text><text x="340" y="567" text-anchor="end" fill="#1565c0">GND</text>
+  </g>
+  <text x="80" y="590" font-size="12" fill="#666">MISO 不用接；屏幕模块请买带排针的成品</text>
+
+  <!-- ============ 主控板 ============ -->
+  <rect x="410" y="190" width="230" height="460" rx="12" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="525" y="218" font-size="16" font-weight="700" text-anchor="middle" fill="#0d47a1">ESP32-S3 主控</text>
+  <text x="525" y="238" font-size="11.5" text-anchor="middle" fill="#1565c0">双核 240MHz · 16MB Flash</text>
+  <text x="525" y="254" font-size="11.5" text-anchor="middle" fill="#1565c0">8MB PSRAM（必须）</text>
+  <line x1="525" y1="264" x2="525" y2="640" stroke="#90caf9" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- 左侧引脚（文字靠板内左侧，线从板外进入） -->
+  <g font-size="12.5" fill="#0d47a1">
+    <text x="420" y="311">GPIO21</text>
+    <text x="420" y="347">GPIO12</text>
+    <text x="420" y="383">GPIO11</text>
+    <text x="420" y="419">GPIO10</text>
+    <text x="420" y="455">GPIO45</text>
+    <text x="420" y="491">GPIO46</text>
+    <text x="420" y="527">3V3</text>
+    <text x="420" y="563">GND</text>
+  </g>
+  <!-- 右侧引脚（文字右对齐贴板内右缘，线从板外引出） -->
+  <g font-size="12.5" fill="#0d47a1" text-anchor="end">
+    <text x="632" y="280">GPIO16</text>
+    <text x="632" y="312">GPIO15</text>
+    <text x="632" y="344">GPIO14</text>
+    <text x="632" y="376">GPIO13</text>
+    <text x="632" y="408">GPIO0</text>
+    <text x="632" y="440">GPIO39</text>
+    <text x="632" y="472">GPIO5</text>
+    <text x="632" y="504">GPIO9</text>
+    <text x="632" y="536">GPIO4</text>
+    <text x="632" y="568">GPIO41</text>
+    <text x="632" y="600">GPIO42</text>
+    <text x="632" y="632">GPIO1</text>
+  </g>
+
+  <!-- 屏幕 → 主控 连线 -->
+  <g stroke="#2e7d32" stroke-width="2" fill="none">
+    <line x1="360" y1="311" x2="410" y2="311"/>
+    <line x1="360" y1="347" x2="410" y2="347"/>
+    <line x1="360" y1="383" x2="410" y2="383"/>
+    <line x1="360" y1="419" x2="410" y2="419"/>
+    <line x1="360" y1="455" x2="410" y2="455"/>
+    <line x1="360" y1="491" x2="410" y2="491"/>
+  </g>
+  <g stroke="#d32f2f" stroke-width="2.5" fill="none"><line x1="360" y1="527" x2="410" y2="527"/></g>
+  <g stroke="#1565c0" stroke-width="2.5" fill="none"><line x1="360" y1="563" x2="410" y2="563"/></g>
+
+  <!-- 主控 → 按键 连线 -->
+  <g stroke="#ef6c00" stroke-width="2" fill="none">
+    <line x1="640" y1="280" x2="800" y2="280"/>
+    <line x1="640" y1="312" x2="800" y2="312"/>
+    <line x1="640" y1="344" x2="800" y2="344"/>
+    <line x1="640" y1="376" x2="800" y2="376"/>
+    <line x1="640" y1="408" x2="800" y2="408"/>
+    <line x1="640" y1="440" x2="800" y2="440"/>
+    <line x1="640" y1="472" x2="800" y2="472"/>
+    <line x1="640" y1="504" x2="800" y2="504"/>
+    <line x1="640" y1="536" x2="800" y2="536"/>
+  </g>
+
+  <!-- ============ 按键区 ============ -->
+  <rect x="700" y="200" width="300" height="370" rx="12" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+  <text x="850" y="228" font-size="16" font-weight="700" text-anchor="middle" fill="#e65100">9 个轻触按键</text>
+  <text x="850" y="248" font-size="12" text-anchor="middle" fill="#ef6c00">另一端统一接 GND（内部上拉）</text>
+  <g font-size="13" fill="#5d4037">
+    <text x="715" y="284">上</text><text x="985" y="284" text-anchor="end">GPIO16</text>
+    <text x="715" y="316">右</text><text x="985" y="316" text-anchor="end">GPIO15</text>
+    <text x="715" y="348">下</text><text x="985" y="348" text-anchor="end">GPIO14</text>
+    <text x="715" y="380">左</text><text x="985" y="380" text-anchor="end">GPIO13</text>
+    <text x="715" y="412">Fn</text><text x="985" y="412" text-anchor="end">GPIO0（也是 BOOT）</text>
+    <text x="715" y="444">A</text><text x="985" y="444" text-anchor="end">GPIO39</text>
+    <text x="715" y="476">B</text><text x="985" y="476" text-anchor="end">GPIO5</text>
+    <text x="715" y="508">X</text><text x="985" y="508" text-anchor="end">GPIO9</text>
+    <text x="715" y="540">Y</text><text x="985" y="540" text-anchor="end">GPIO4</text>
+  </g>
+  <text x="715" y="562" font-size="11.5" fill="#c62828">刷固件时要按住 Fn(GPIO0) 再插 USB</text>
+
+  <!-- ============ 音频 ============ -->
+  <rect x="700" y="590" width="300" height="160" rx="12" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2"/>
+  <text x="850" y="618" font-size="16" font-weight="700" text-anchor="middle" fill="#6a1b9a">I2S 音频（可选）</text>
+  <g font-size="13" fill="#4a148c">
+    <text x="720" y="648">MAX98357A</text><text x="980" y="648" text-anchor="end">SCK ← GPIO41</text>
+    <text x="720" y="678">功放模块</text><text x="980" y="678" text-anchor="end">WS ← GPIO42</text>
+    <text x="720" y="708">DIN ← GPIO1</text><text x="980" y="708" text-anchor="end">VCC 3.3V</text>
+    <text x="720" y="738">OUT+ / OUT−</text><text x="980" y="738" text-anchor="end">接 4Ω 小喇叭</text>
+  </g>
+
+  <!-- 主控 → 音频 走线（右侧外绕） -->
+  <g stroke="#7b1fa2" stroke-width="2" fill="none">
+    <path d="M 640 568 L 670 568 L 670 644 L 700 644"/>
+    <path d="M 640 600 L 680 600 L 680 674 L 700 674"/>
+    <path d="M 640 632 L 690 632 L 690 704 L 700 704"/>
+  </g>
+
+  <!-- 底部提示 -->
+  <text x="70" y="785" font-size="12" fill="#666">⚠ GPIO45/46 是 strapping 脚（官方已验证可用于屏幕）；自己换脚时避开 0/3/45/46 和 33–37（接 PSRAM）</text>
+  <text x="70" y="810" font-size="12" fill="#666">接线依据：官方开源仓库 arcade-lite 的 io_config.py 默认配置　｜　步骤见《Scratch街机-施工文档.md》</text>
+</svg>
+</div>
+</body>
+</html>

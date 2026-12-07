@@ -40,6 +40,18 @@
 | [ESP32-CAM接线图.html](fish-guard/ESP32-CAM接线图.html) | 烧录接线（USB-TTL ↔ 模块）+ 运行接线（电源 + 蜂鸣器） |
 | [摄像头方案-成品效果图.html](fish-guard/摄像头方案-成品效果图.html) | 60cm 缸的实际安装效果：摄像头、标定板、电子盒、手机界面 |
 
+### 4. Scratch 街机掌机（ESP32-S3 图形化编程游戏机）
+
+用 ESP32-S3 + 320×240 彩屏 + 9 按键自己搭一台游戏机，在 make.blockcode.fun 用 Scratch 写游戏直接下载到机器上玩。走官方开源硬件 `arcade-lite` 路线：先面包板验证，再打板做外壳。
+
+| 文件 | 说明 |
+|---|---|
+| [scratch-arcade/README.md](scratch-arcade/README.md) | 项目概览、进度清单、关键提醒与资源链接 |
+| [Scratch街机-施工文档.md](scratch-arcade/Scratch街机-施工文档.md) | BOM、逐针接线、刷 LITE 固件、传 io_config.py、Scratch 编程、排错 |
+| [docs/DESIGN.md](scratch-arcade/docs/DESIGN.md) | 方案设计：三条路线对比、系统架构、Scratch 环境差异、扩展方向 |
+| [接线图.html](scratch-arcade/docs/接线图.html) | ESP32-S3 + 屏幕 + 按键 + 音频接线图（官方默认 GPIO） |
+| [io_config.py](scratch-arcade/docs/io_config.py) | 引脚配置模板（LCD/按键/声音默认映射，可直接改后上传） |
+
 ## 目录结构
 
 ```
@@ -55,20 +67,27 @@ learnee/
 │   ├── 魔法小夜灯电路图.html
 │   ├── 魔法小夜灯实物图.html
 │   └── 魔法小夜灯实物图-10k串联版.html
-└── fish-guard/                     # 鱼缸小卫士（水质监测与报警器）
-    ├── 鱼缸小卫士-施工文档.md
-    ├── 鱼缸小卫士-纯面包板浑浊度.md
-    ├── 鱼缸小卫士-摄像头浑浊度.md
-    ├── ESP32-CAM接线图.html
-    ├── 摄像头方案-成品效果图.html
-    ├── 浑浊度电路图.html
-    └── arduino/
-        ├── fish_guard/
-        │   └── fish_guard.ino
-        ├── turbidity_test/
-        │   └── turbidity_test.ino
-        └── esp32cam_turbidity/
-            └── esp32cam_turbidity.ino
+├── fish-guard/                     # 鱼缸小卫士（水质监测与报警器）
+│   ├── 鱼缸小卫士-施工文档.md
+│   ├── 鱼缸小卫士-纯面包板浑浊度.md
+│   ├── 鱼缸小卫士-摄像头浑浊度.md
+│   ├── ESP32-CAM接线图.html
+│   ├── 摄像头方案-成品效果图.html
+│   ├── 浑浊度电路图.html
+│   └── arduino/
+│       ├── fish_guard/
+│       │   └── fish_guard.ino
+│       ├── turbidity_test/
+│       │   └── turbidity_test.ino
+│       └── esp32cam_turbidity/
+│           └── esp32cam_turbidity.ino
+└── scratch-arcade/                 # Scratch 街机掌机（ESP32-S3 图形化编程游戏机）
+    ├── README.md
+    ├── Scratch街机-施工文档.md
+    └── docs/
+        ├── DESIGN.md
+        ├── 接线图.html
+        └── io_config.py
 ```
 
 ## 安全提示
@@ -77,3 +96,4 @@ learnee/
 - 只有密封的传感器（如 DS18B20 防水探头、浮球开关）可以入水，其余元件一律在缸外。
 - 鱼缸项目中的 pH、氨氮、亚硝酸盐等化学指标仍需用试剂检测，电子设备只负责物理量报警。
 - 8 岁以下或幼儿参与时，注意 LED、三极管等小零件的吞咽风险。
+- Scratch 街机掌机难度更高：面包板阶段仍只用 5V，但最后的打板/焊接外壳环节需要成人操作电烙铁；屏幕一律 3.3V，不要接 5V。
