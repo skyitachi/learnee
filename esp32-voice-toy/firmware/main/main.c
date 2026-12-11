@@ -79,6 +79,15 @@ static void wifi_init_sta(void)
     ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
     ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_STA, &wifi_cfg));
     ESP_ERROR_CHECK(esp_wifi_start());
+
+    /* 限制最大发射功率到 10dBm（单位 0.25dBm，40=10dBm，是 API 允许的最小值）。
+     * 降低 WiFi 发射瞬间的峰值电流，缓解外部供电时电压跌落导致的反复重启。
+     * 必须在 esp_wifi_start() 之后调用。 */
+    esp_err_t tx_pwr_ret = esp_wifi_set_max_tx_power(40);
+    ESP_LOGI(TAG, "WiFi 最大发射功率设为 10dBm (ret=%d)", tx_pwr_ret);
+
+    /* 按新功率重新连接一次，确保本次连接协商即以受限功率发射 */
+    esp_wifi_connect();
 }
 
 static bool wait_for_ip(void)
