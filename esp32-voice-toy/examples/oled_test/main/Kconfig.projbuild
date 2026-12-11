@@ -1,0 +1,15 @@
+menu "OLED 测试配置"
+
+    config WIFI_SSID
+        string "WiFi 名称"
+        default ""
+        help
+            要连接的 2.4GHz WiFi。只支持 2.4GHz。
+
+    config WIFI_PASSWORD
+        string "WiFi 密码"
+        default ""
+        help
+            WiFi 密码。留空则连接开放网络。
+
+endmenu

@@ -1,0 +1,5 @@
+# SSD1306 验证 demo：16MB flash 与开发板匹配
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+
+# 不让看门狗干扰长时间运行
+CONFIG_ESP_TASK_WDT_EN=n
