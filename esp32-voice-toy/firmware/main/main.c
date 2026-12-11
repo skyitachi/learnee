@@ -20,6 +20,7 @@
 #include "asr_client.h"
 #include "llm_client.h"
 #include "tts_client.h"
+#include "oled_panel.h"
 
 #define WIFI_CONNECT_TIMEOUT_MS 30000
 
@@ -34,12 +35,16 @@ static void wifi_event_handler(void *arg, esp_event_base_t base,
         esp_wifi_connect();
     } else if (base == WIFI_EVENT && id == WIFI_EVENT_STA_DISCONNECTED) {
         s_got_ip = false;
+        oled_panel_set_wifi(PANEL_WIFI_WAIT, NULL);
         ESP_LOGW(TAG, "WiFi 断开，重连中...");
         esp_wifi_connect();
     } else if (base == IP_EVENT && id == IP_EVENT_STA_GOT_IP) {
         ip_event_got_ip_t *e = (ip_event_got_ip_t *)event_data;
         s_got_ip = true;
-        ESP_LOGI(TAG, "WiFi 已连接，IP: " IPSTR, IP2STR(&e->ip_info.ip));
+        char ip_str[16];
+        snprintf(ip_str, sizeof(ip_str), IPSTR, IP2STR(&e->ip_info.ip));
+        oled_panel_set_wifi(PANEL_WIFI_OK, ip_str);
+        ESP_LOGI(TAG, "WiFi 已连接，IP: %s", ip_str);
     }
 }
 
@@ -152,6 +157,11 @@ void app_main(void)
     ptt_init();
     audio_init();
     tts_client_init();
+    if (!oled_panel_init()) {
+        ESP_LOGE(TAG, "OLED 初始化失败（检查 CLK=15 MOSI=16 DC=17 CS=18），状态将只在串口输出");
+    }
+    oled_panel_set_amp(PANEL_AMP_READY);
+    oled_panel_set_state(PANEL_ST_IDLE);
     wifi_init_sta();
 
     if (!wait_for_ip()) {
@@ -186,6 +196,7 @@ void app_main(void)
                 audio_record_start();
                 press_start_us = esp_timer_get_time();
                 recording = true;
+                oled_panel_set_state(PANEL_ST_LISTEN);
                 printf("\n>>> 开始录音（最长 %d 秒，松手结束）\n", CONFIG_MAX_RECORD_SECONDS);
             }
         }
@@ -199,12 +210,15 @@ void app_main(void)
                 size_t pcm_bytes = audio_pcm_bytes();
                 size_t wav_len = audio_record_finish();
                 recording = false;
+                oled_panel_set_state(PANEL_ST_ASR);
                 printf(">>> 录音结束，上传中...\n");
 
                 if (pcm_bytes < 1600) {
                     printf(">>> 录音太短（<0.05 秒），已丢弃\n");
+                    oled_panel_set_state(PANEL_ST_IDLE);
                 } else if (!s_got_ip) {
                     printf(">>> WiFi 未连接，已丢弃\n");
+                    oled_panel_set_state(PANEL_ST_IDLE);
                 } else {
                     int duration_ms = 0;
                     if (asr_post(audio_get_buffer(), wav_len,
@@ -213,6 +227,7 @@ void app_main(void)
                         printf(">>> 音频时长: %d ms\n", duration_ms);
 
                         /* 识别文字交给 DeepSeek，回答打到串口并播报 */
+                        oled_panel_set_state(PANEL_ST_THINK);
                         printf(">>> 请求 DeepSeek 回答中...\n");
                         int64_t t0 = esp_timer_get_time();
                         if (llm_client_ask(asr_text, llm_answer, sizeof(llm_answer)) == 0) {
@@ -220,24 +235,34 @@ void app_main(void)
                             printf(">>> LLM 耗时: %d ms\n",
                                    (int)((esp_timer_get_time() - t0) / 1000));
 
-                            /* TTS 合成并播放（同步阻塞到播完） */
+                            /* DeepSeek 有数据返回 -> 屏幕加一条提示（3 秒后消失） */
+                            oled_panel_show_hint("收到回答", 3000);
+
+                            /* TTS 合成并播放（同步阻塞到播完）：播报前先刷新面板，
+                             * 否则阻塞期间主循环的 tick 跑不到，状态上不了屏 */
+                            oled_panel_set_state(PANEL_ST_SPEAK);
+                            oled_panel_set_amp(PANEL_AMP_PLAYING);
+                            oled_panel_tick();
                             printf(">>> 语音播报中...\n");
                             if (tts_client_speak(llm_answer) == 0) {
                                 printf(">>> 播报完成\n");
                             } else {
                                 printf(">>> TTS 失败，请查看上面的日志\n");
                             }
+                            oled_panel_set_amp(PANEL_AMP_READY);
                         } else {
                             printf(">>> LLM 请求失败，请查看上面的日志\n");
                         }
                     } else {
                         printf(">>> 识别失败，请查看上面的日志\n");
                     }
+                    oled_panel_set_state(PANEL_ST_IDLE);
                 }
             }
         }
 
         prev_pressed = pressed;
+        oled_panel_tick();
         vTaskDelay(pdMS_TO_TICKS(10));
     }
 }
