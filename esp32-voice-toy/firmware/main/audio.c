@@ -81,6 +81,20 @@ void audio_init(void)
     ESP_LOGI(TAG, "I2S0 RX 就绪: %d Hz / 16bit / stereo 读 -> 软件抽左声道", SAMPLE_RATE_HZ);
 }
 
+void audio_rx_suspend(void)
+{
+    if (s_rx_handle != NULL) {
+        i2s_channel_disable(s_rx_handle);
+    }
+}
+
+void audio_rx_resume(void)
+{
+    if (s_rx_handle != NULL) {
+        i2s_channel_enable(s_rx_handle);
+    }
+}
+
 void audio_record_start(void)
 {
     s_written = 0;

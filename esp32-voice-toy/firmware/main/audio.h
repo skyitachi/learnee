@@ -7,6 +7,11 @@
  * 麦克风缓冲在 PSRAM 中申请，最大 CONFIG_MAX_RECORD_SECONDS 秒。 */
 void audio_init(void);
 
+/* TTS 播放期间暂停/恢复 I2S0 RX：S3 上两个 I2S 同时以 master 运行会抢时钟，
+ * 导致功放无声（或麦克风读全 0）。播放前 suspend、播完 resume。 */
+void audio_rx_suspend(void);
+void audio_rx_resume(void);
+
 /* 开始一段录音：复位写指针。 */
 void audio_record_start(void);
 

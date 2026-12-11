@@ -13,6 +13,7 @@
 #include "driver/i2s_std.h"
 
 #include "board.h"
+#include "audio.h"
 #include "tts_client.h"
 
 #define TTS_URL        "https://api.deepseek.com/v1/tools/tts"
@@ -197,10 +198,14 @@ int tts_client_speak(const char *text)
 
     ESP_LOGI(TAG, "收到 PCM %u 字节，%.1f 秒，开始播放",
              (unsigned)s_pcm_len, (float)s_pcm_len / (TTS_SAMPLE_RATE * 2));
-    /* 只在播放期间使能 I2S1，避免和麦克风 I2S0 抢时钟资源 */
+    /* 关键：S3 上 I2S0 RX 与 I2S1 TX 同时以 master 运行会抢共享时钟资源，
+     * 导致功放无声（日志无错但没声音）。播放前先关掉麦克风 I2S0，
+     * 让 I2S1 独占时钟（和 amp_test 验证过的场景一致），播完再恢复麦克风。 */
+    audio_rx_suspend();
     ESP_ERROR_CHECK(i2s_channel_enable(s_tx));
     int play_ret = play_pcm(s_pcm, s_pcm_len);
     ESP_ERROR_CHECK(i2s_channel_disable(s_tx));
+    audio_rx_resume();
     if (play_ret != 0) {
         goto cleanup;
     }
