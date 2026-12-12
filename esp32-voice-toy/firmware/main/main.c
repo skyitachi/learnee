@@ -11,6 +11,7 @@
 #include "esp_wifi.h"
 #include "nvs_flash.h"
 #include "driver/gpio.h"
+#include "esp_adc/adc_oneshot.h"
 #ifdef CONFIG_ASR_DIRECT_MODE
 #include "esp_sntp.h"
 #endif
@@ -23,9 +24,12 @@
 #include "oled_panel.h"
 
 #define WIFI_CONNECT_TIMEOUT_MS 30000
+#define VOL_ADC_CHANNEL ADC_CHANNEL_6   /* GPIO7 = ADC1_CH6 */
+#define VOL_SAMPLE_COUNT 8
 
 static const char *TAG = "m1";
 static bool s_got_ip = false;
+static adc_oneshot_unit_handle_t s_vol_adc = NULL;
 
 static void wifi_event_handler(void *arg, esp_event_base_t base,
                                int32_t id, void *event_data)
@@ -131,54 +135,61 @@ static void ptt_init(void)
     gpio_config_t io = {
         .intr_type = GPIO_INTR_DISABLE,
         .mode = GPIO_MODE_INPUT,
-        .pin_bit_mask = (1ULL << PIN_PTT) |
-                        (1ULL << PIN_VOL_UP) |
-                        (1ULL << PIN_VOL_DOWN),
+        .pin_bit_mask = (1ULL << PIN_PTT),
         .pull_down_en = GPIO_PULLDOWN_DISABLE,
         .pull_up_en = GPIO_PULLUP_ENABLE,
     };
     ESP_ERROR_CHECK(gpio_config(&io));
 }
 
-/* 音量按钮任务：独立于主循环，TTS 阻塞播报期间也能按键调音量 */
-static void volume_button_task(void *arg)
+/* 初始化 GPIO7 对应的 ADC1_CH6，用于读取模拟旋钮模块输出电压 */
+static void volume_adc_init(void)
 {
-    bool prev_up = false;
-    bool prev_down = false;
+    adc_oneshot_unit_init_cfg_t init_cfg = {
+        .unit_id = ADC_UNIT_1,
+    };
+    ESP_ERROR_CHECK(adc_oneshot_new_unit(&init_cfg, &s_vol_adc));
+
+    adc_oneshot_chan_cfg_t chan_cfg = {
+        .atten = ADC_ATTEN_DB_12,          /* 模块 VCC 接 3.3V，量程约 0~3.3V */
+        .bitwidth = ADC_BITWIDTH_DEFAULT,  /* S3 默认 12bit，0~4095 */
+    };
+    ESP_ERROR_CHECK(adc_oneshot_config_channel(s_vol_adc, VOL_ADC_CHANNEL, &chan_cfg));
+}
+
+/* 读取多次取平均，映射为 0~100% 音量 */
+static uint8_t volume_read_percent(void)
+{
+    int raw = 0;
+    int sum = 0;
+    for (int i = 0; i < VOL_SAMPLE_COUNT; i++) {
+        if (adc_oneshot_read(s_vol_adc, VOL_ADC_CHANNEL, &raw) == ESP_OK) {
+            sum += raw;
+        }
+        vTaskDelay(pdMS_TO_TICKS(2));
+    }
+    int avg = sum / VOL_SAMPLE_COUNT;
+    int percent = avg * 100 / 4095;
+    if (percent < 0) percent = 0;
+    if (percent > 100) percent = 100;
+    return (uint8_t)percent;
+}
+
+/* 音量旋钮任务：独立于主循环，TTS 阻塞播报期间也能调音量 */
+static void volume_knob_task(void *arg)
+{
+    uint8_t last = tts_client_get_volume();
 
     while (1) {
-        bool up = (gpio_get_level(PIN_VOL_UP) == VOL_ACTIVE_LEVEL);
-        bool down = (gpio_get_level(PIN_VOL_DOWN) == VOL_ACTIVE_LEVEL);
-
-        if (up && !prev_up) {
-            vTaskDelay(pdMS_TO_TICKS(40));   /* 简单消抖 */
-            if (gpio_get_level(PIN_VOL_UP) == VOL_ACTIVE_LEVEL) {
-                uint8_t v = tts_client_get_volume();
-                if (v < 100) {
-                    v = (v + VOLUME_STEP > 100) ? 100 : v + VOLUME_STEP;
-                    tts_client_set_volume(v);
-                    oled_panel_set_volume(v);
-                    printf(">>> 音量 + : %u%%\n", (unsigned)v);
-                }
-            }
+        uint8_t v = volume_read_percent();
+        if (v != last) {
+            /* 旋钮有抖动，变化 1% 就更新；若嫌敏感可把这里改成 >=2 */
+            tts_client_set_volume(v);
+            oled_panel_set_volume(v);
+            printf(">>> 音量旋钮: %u%%\n", (unsigned)v);
+            last = v;
         }
-
-        if (down && !prev_down) {
-            vTaskDelay(pdMS_TO_TICKS(40));
-            if (gpio_get_level(PIN_VOL_DOWN) == VOL_ACTIVE_LEVEL) {
-                uint8_t v = tts_client_get_volume();
-                if (v > 0) {
-                    v = (v < VOLUME_STEP) ? 0 : v - VOLUME_STEP;
-                    tts_client_set_volume(v);
-                    oled_panel_set_volume(v);
-                    printf(">>> 音量 - : %u%%\n", (unsigned)v);
-                }
-            }
-        }
-
-        prev_up = up;
-        prev_down = down;
-        vTaskDelay(pdMS_TO_TICKS(10));
+        vTaskDelay(pdMS_TO_TICKS(80));
     }
 }
 
@@ -198,8 +209,7 @@ void app_main(void)
     ESP_LOGI(TAG, "=== ESP32 语音玩具 M1 ===");
     ESP_LOGI(TAG, "Mic: SCK=GPIO%d WS=GPIO%d SD=GPIO%d", PIN_MIC_SCK, PIN_MIC_WS, PIN_MIC_SD);
     ESP_LOGI(TAG, "PTT: GPIO%d (低电平有效)", PIN_PTT);
-    ESP_LOGI(TAG, "VOL+: GPIO%d  VOL-: GPIO%d (低电平有效, 步进 %d%%)",
-             PIN_VOL_UP, PIN_VOL_DOWN, VOLUME_STEP);
+    ESP_LOGI(TAG, "音量旋钮: GPIO%d ADC1_CH6 (模块 VCC 必须接 3.3V)", PIN_VOL_ADC);
 #ifdef CONFIG_ASR_DIRECT_MODE
     ESP_LOGI(TAG, "ASR: 直连 DeepSeek 公网");
     if (strlen(CONFIG_DEEPSEEK_API_KEY) == 0) {
@@ -210,7 +220,8 @@ void app_main(void)
 #endif
 
     ptt_init();
-    tts_client_set_volume(VOLUME_DEFAULT);
+    volume_adc_init();
+    tts_client_set_volume(volume_read_percent());  /* 开机音量跟随旋钮当前位置 */
     audio_init();
     tts_client_init();
     if (!oled_panel_init()) {
@@ -219,7 +230,7 @@ void app_main(void)
     oled_panel_set_amp(PANEL_AMP_READY);
     oled_panel_set_volume(tts_client_get_volume());
     oled_panel_set_state(PANEL_ST_IDLE);
-    xTaskCreate(volume_button_task, "vol_btn", 2048, NULL, 5, NULL);
+    xTaskCreate(volume_knob_task, "vol_knob", 2048, NULL, 5, NULL);
     wifi_init_sta();
 
     if (!wait_for_ip()) {
