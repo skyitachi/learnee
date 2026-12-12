@@ -27,11 +27,24 @@
 static const char *TAG = "tts";
 static i2s_chan_handle_t s_tx = NULL;
 
+/* 软件音量百分比：0=静音，100=原始音量，默认 80% 避免破音 */
+static uint8_t s_volume_percent = 80;
+
 /* 接收缓冲放 PSRAM：音频动辄上百 KB，放栈上会触发 main task 栈溢出 */
 static uint8_t *s_pcm = NULL;
 static size_t  s_pcm_len = 0;
 static size_t  s_pcm_cap = 0;
 static bool    s_overflow = false;
+
+void tts_client_set_volume(uint8_t percent)
+{
+    s_volume_percent = percent > 100 ? 100 : percent;
+}
+
+uint8_t tts_client_get_volume(void)
+{
+    return s_volume_percent;
+}
 
 void tts_client_init(void)
 {
@@ -109,9 +122,12 @@ static int play_pcm(const uint8_t *pcm, size_t len)
             n = CHUNK_FRAMES;
         }
         for (size_t i = 0; i < n; i++) {
-            int16_t v = src[done + i];
-            stereo[i * 2]     = v;   /* L */
-            stereo[i * 2 + 1] = v;   /* R */
+            int32_t v = src[done + i];
+            v = v * s_volume_percent / 100;   /* 软件音量：线性缩放 */
+            if (v > 32767)  v = 32767;        /* 防止超过 int16 范围导致破音/溢出 */
+            if (v < -32768) v = -32768;
+            stereo[i * 2]     = (int16_t)v;   /* L */
+            stereo[i * 2 + 1] = (int16_t)v;   /* R */
         }
         size_t written = 0;
         esp_err_t err = i2s_channel_write(s_tx, stereo, n * 4, &written,

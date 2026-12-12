@@ -131,11 +131,55 @@ static void ptt_init(void)
     gpio_config_t io = {
         .intr_type = GPIO_INTR_DISABLE,
         .mode = GPIO_MODE_INPUT,
-        .pin_bit_mask = (1ULL << PIN_PTT),
+        .pin_bit_mask = (1ULL << PIN_PTT) |
+                        (1ULL << PIN_VOL_UP) |
+                        (1ULL << PIN_VOL_DOWN),
         .pull_down_en = GPIO_PULLDOWN_DISABLE,
         .pull_up_en = GPIO_PULLUP_ENABLE,
     };
     ESP_ERROR_CHECK(gpio_config(&io));
+}
+
+/* 音量按钮任务：独立于主循环，TTS 阻塞播报期间也能按键调音量 */
+static void volume_button_task(void *arg)
+{
+    bool prev_up = false;
+    bool prev_down = false;
+
+    while (1) {
+        bool up = (gpio_get_level(PIN_VOL_UP) == VOL_ACTIVE_LEVEL);
+        bool down = (gpio_get_level(PIN_VOL_DOWN) == VOL_ACTIVE_LEVEL);
+
+        if (up && !prev_up) {
+            vTaskDelay(pdMS_TO_TICKS(40));   /* 简单消抖 */
+            if (gpio_get_level(PIN_VOL_UP) == VOL_ACTIVE_LEVEL) {
+                uint8_t v = tts_client_get_volume();
+                if (v < 100) {
+                    v = (v + VOLUME_STEP > 100) ? 100 : v + VOLUME_STEP;
+                    tts_client_set_volume(v);
+                    oled_panel_set_volume(v);
+                    printf(">>> 音量 + : %u%%\n", (unsigned)v);
+                }
+            }
+        }
+
+        if (down && !prev_down) {
+            vTaskDelay(pdMS_TO_TICKS(40));
+            if (gpio_get_level(PIN_VOL_DOWN) == VOL_ACTIVE_LEVEL) {
+                uint8_t v = tts_client_get_volume();
+                if (v > 0) {
+                    v = (v < VOLUME_STEP) ? 0 : v - VOLUME_STEP;
+                    tts_client_set_volume(v);
+                    oled_panel_set_volume(v);
+                    printf(">>> 音量 - : %u%%\n", (unsigned)v);
+                }
+            }
+        }
+
+        prev_up = up;
+        prev_down = down;
+        vTaskDelay(pdMS_TO_TICKS(10));
+    }
 }
 
 void app_main(void)
@@ -154,6 +198,8 @@ void app_main(void)
     ESP_LOGI(TAG, "=== ESP32 语音玩具 M1 ===");
     ESP_LOGI(TAG, "Mic: SCK=GPIO%d WS=GPIO%d SD=GPIO%d", PIN_MIC_SCK, PIN_MIC_WS, PIN_MIC_SD);
     ESP_LOGI(TAG, "PTT: GPIO%d (低电平有效)", PIN_PTT);
+    ESP_LOGI(TAG, "VOL+: GPIO%d  VOL-: GPIO%d (低电平有效, 步进 %d%%)",
+             PIN_VOL_UP, PIN_VOL_DOWN, VOLUME_STEP);
 #ifdef CONFIG_ASR_DIRECT_MODE
     ESP_LOGI(TAG, "ASR: 直连 DeepSeek 公网");
     if (strlen(CONFIG_DEEPSEEK_API_KEY) == 0) {
@@ -164,13 +210,16 @@ void app_main(void)
 #endif
 
     ptt_init();
+    tts_client_set_volume(VOLUME_DEFAULT);
     audio_init();
     tts_client_init();
     if (!oled_panel_init()) {
         ESP_LOGE(TAG, "OLED 初始化失败（检查 CLK=15 MOSI=16 DC=17 CS=18），状态将只在串口输出");
     }
     oled_panel_set_amp(PANEL_AMP_READY);
+    oled_panel_set_volume(tts_client_get_volume());
     oled_panel_set_state(PANEL_ST_IDLE);
+    xTaskCreate(volume_button_task, "vol_btn", 2048, NULL, 5, NULL);
     wifi_init_sta();
 
     if (!wait_for_ip()) {

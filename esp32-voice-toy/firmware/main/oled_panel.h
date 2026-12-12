@@ -7,7 +7,7 @@
  * 布局（128x64，8 页）：
  *   page 0-1  标题「语音玩具」（16x16 汉字）
  *   page 2    WiFi 状态 / IP（ASCII 5x7）
- *   page 3    功放状态（ASCII 5x7）
+ *   page 3    功放状态 + 音量（ASCII 5x7，如 AMP:READY V80%）
  *   page 4-5  当前阶段（16x16 汉字：请按按键/聆听中/识别中/思考中/播报中）
  *   page 6-7  临时提示（16x16 汉字，如「收到回答」，超时后清空）
  */
@@ -41,6 +41,9 @@ void oled_panel_set_amp(panel_amp_t amp);
 
 /* 设置当前工作阶段 */
 void oled_panel_set_state(panel_state_t st);
+
+/* 设置音量百分比（0~100），显示在功放同一行 */
+void oled_panel_set_volume(uint8_t percent);
 
 /* 显示一条临时提示（UTF-8，最多 5 个汉字），duration_ms 后自动清空。
  * 典型用法：DeepSeek 返回后 oled_panel_show_hint("收到回答", 3000)。 */
