@@ -1,0 +1,18 @@
+esp32-voice-toy/firmware/main/audio.c
+  h_5a1c62fd74efa2 84-97
+esp32-voice-toy/firmware/main/audio.h
+  h_5a1c62fd74efa2 10-14
+esp32-voice-toy/firmware/main/tts_client.c
+  h_5a1c62fd74efa2 16,201-204,208
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a3d60754dc1883293fbd39c8958e3eaf21a6833c",
+  "prompts": {},
+  "humans": {
+    "h_5a1c62fd74efa2": {
+      "author": "skyitachi <skbysp@gmail.com>"
+    }
+  }
+}
