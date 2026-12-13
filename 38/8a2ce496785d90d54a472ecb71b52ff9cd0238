@@ -1,0 +1,16 @@
+esp32-voice-toy/README.md
+  h_5a1c62fd74efa2 6
+esp32-voice-toy/docs/PORTABLE.md
+  h_5a1c62fd74efa2 1-249
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "388a2ce496785d90d54a472ecb71b52ff9cd0238",
+  "prompts": {},
+  "humans": {
+    "h_5a1c62fd74efa2": {
+      "author": "skyitachi <skbysp@gmail.com>"
+    }
+  }
+}
