@@ -1,0 +1,14 @@
+esp32-voice-toy/firmware/main/main.c
+  h_5a1c62fd74efa2 82-90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "caab10b46da91df21195f345b9112292b2fe4b1b",
+  "prompts": {},
+  "humans": {
+    "h_5a1c62fd74efa2": {
+      "author": "skyitachi <skbysp@gmail.com>"
+    }
+  }
+}
