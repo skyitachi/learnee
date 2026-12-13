@@ -1,0 +1,24 @@
+esp32-voice-toy/firmware/main/board.h
+  h_5a1c62fd74efa2 9-11,17-18,22-24
+esp32-voice-toy/firmware/main/main.c
+  h_5a1c62fd74efa2 134-136,143-184,201-202,213,220,222
+esp32-voice-toy/firmware/main/oled_panel.c
+  h_5a1c62fd74efa2 5-6,16,20,52-55,69-81,93-96,107,114,122,126-131,137,148
+esp32-voice-toy/firmware/main/oled_panel.h
+  h_5a1c62fd74efa2 10,45-47
+esp32-voice-toy/firmware/main/tts_client.c
+  h_5a1c62fd74efa2 30-32,39-48,125-130
+esp32-voice-toy/firmware/main/tts_client.h
+  h_5a1c62fd74efa2 4,14-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "47faf73523bef899cd9ac51c80a1120ff5eb1672",
+  "prompts": {},
+  "humans": {
+    "h_5a1c62fd74efa2": {
+      "author": "skyitachi <skbysp@gmail.com>"
+    }
+  }
+}
