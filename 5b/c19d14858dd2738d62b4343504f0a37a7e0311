@@ -1,0 +1,20 @@
+fpv-drone/琛光E1-Nano复刻指南.md
+  s_a9a15766e2cbfd::t_1b38f9c49df6d0 3-284
+  s_a9a15766e2cbfd::t_d3393b793ba6ec 1-2,285-287
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5bc19d14858dd2738d62b4343504f0a37a7e0311",
+  "prompts": {},
+  "sessions": {
+    "s_a9a15766e2cbfd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "42cc6d4e-e80e-40c4-90f0-adbc8ae58d0d",
+        "model": "deepseek-v4-flash"
+      },
+      "human_author": "skyitachi <skbysp@gmail.com>"
+    }
+  }
+}
