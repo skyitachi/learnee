@@ -1,0 +1,24 @@
+esp32-voice-toy/firmware/main/CMakeLists.txt
+  h_5a1c62fd74efa2 1-2
+esp32-voice-toy/firmware/main/main.c
+  h_5a1c62fd74efa2 23,38,44-47,160-164,199,213,218,221,230,238-245,252,259,265
+esp32-voice-toy/firmware/main/oled_panel.c
+  h_5a1c62fd74efa2 1-124
+esp32-voice-toy/firmware/main/oled_panel.h
+  h_5a1c62fd74efa2 1-50
+esp32-voice-toy/firmware/main/ssd1306.c
+  h_5a1c62fd74efa2 1-352
+esp32-voice-toy/firmware/main/ssd1306.h
+  h_5a1c62fd74efa2 1-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4d0e5fe99911c625319bd6298d213cb7ddda5cba",
+  "prompts": {},
+  "humans": {
+    "h_5a1c62fd74efa2": {
+      "author": "skyitachi <skbysp@gmail.com>"
+    }
+  }
+}
