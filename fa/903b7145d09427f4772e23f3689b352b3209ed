@@ -1,0 +1,22 @@
+esp32-voice-toy/firmware/main/CMakeLists.txt
+  h_5a1c62fd74efa2 1
+esp32-voice-toy/firmware/main/audio.c
+  h_5a1c62fd74efa2 4,141-156
+esp32-voice-toy/firmware/main/main.c
+  h_5a1c62fd74efa2 22,154,215,222-229
+esp32-voice-toy/firmware/main/tts_client.c
+  h_5a1c62fd74efa2 1-221
+esp32-voice-toy/firmware/main/tts_client.h
+  h_5a1c62fd74efa2 1-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fa903b7145d09427f4772e23f3689b352b3209ed",
+  "prompts": {},
+  "humans": {
+    "h_5a1c62fd74efa2": {
+      "author": "skyitachi <skbysp@gmail.com>"
+    }
+  }
+}
