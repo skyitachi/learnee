@@ -1,0 +1,24 @@
+README.md
+  h_5a1c62fd74efa2 43-54,70-90,99
+scratch-arcade/README.md
+  h_5a1c62fd74efa2 1-41
+scratch-arcade/Scratch街机-施工文档.md
+  h_5a1c62fd74efa2 1-206
+scratch-arcade/docs/DESIGN.md
+  h_5a1c62fd74efa2 1-113
+scratch-arcade/docs/io_config.py
+  h_5a1c62fd74efa2 1-58
+scratch-arcade/docs/接线图.html
+  h_5a1c62fd74efa2 1-155
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9f7f7113b4e128ef24d262b3a1823002752aaeeb",
+  "prompts": {},
+  "humans": {
+    "h_5a1c62fd74efa2": {
+      "author": "skyitachi <skbysp@gmail.com>"
+    }
+  }
+}
