@@ -59,6 +59,8 @@
 | 文件 | 说明 |
 |---|---|
 | [琛光E1-Nano复刻指南.md](fpv-drone/琛光E1-Nano复刻指南.md) | 1S 微型 ESP32-S3 开源无人机复刻全流程：原理图精读、1.2mm 嘉立创打板、BOM、QFN 焊接体检、固件烧录与校准排错 |
+| [E1-Nano电路图.svg](fpv-drone/E1-Nano电路图.svg) | 整机电路原理图（电源/采样、主控、IMU、四路电机驱动），可直接打开或嵌入文档 |
+| [电路仿真与上电验证.md](fpv-drone/电路仿真与上电验证.md) | 分压接法、LDO 余量、MOS 与续流二极管的核算与仿真方案，上电前体检表、电机三级筛查 |
 | [FPV无人机DIY入门指南.md](fpv-drone/FPV无人机DIY入门指南.md) | 3.5 寸 4S 模拟图传分体穿越机 4 周入门计划：分批采购 BOM、电气接线、Betaflight 调参、Python 频谱分析与安全法规 |
 
 ## 目录结构
@@ -66,8 +68,9 @@
 ```
 learnee/
 ├── README.md
-├── tools/                          # 面包板实物图生成器
-│   └── breadboard_mockup.py        # 用法：python3 tools/breadboard_mockup.py [night|dimmer] [out.html]
+├── tools/                          # 电路图/实物图生成器
+│   ├── breadboard_mockup.py        # 用法：python3 tools/breadboard_mockup.py [night|night10k|dimmer] [out.html]
+│   └── e1_nano_schematic.py        # 用法：python3 tools/e1_nano_schematic.py [out.svg]
 ├── led-dimmer/                     # 可变电阻调光（电位器 + LED）
 │   ├── 可变电阻调光-施工文档.md
 │   └── 可变电阻调光实物图.html
@@ -99,6 +102,8 @@ learnee/
 │       └── io_config.py
 └── fpv-drone/                      # 开源微型无人机与 FPV 穿越机（进阶）
     ├── 琛光E1-Nano复刻指南.md
+    ├── E1-Nano电路图.svg
+    ├── 电路仿真与上电验证.md
     └── FPV无人机DIY入门指南.md
 ```
 
