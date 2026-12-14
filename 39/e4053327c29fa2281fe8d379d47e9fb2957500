@@ -1,0 +1,20 @@
+README.md
+  h_5a1c62fd74efa2 62-63,71-73,105-106
+fpv-drone/E1-Nano电路图.svg
+  h_5a1c62fd74efa2 1-245
+fpv-drone/电路仿真与上电验证.md
+  h_5a1c62fd74efa2 9-16
+tools/e1_nano_schematic.py
+  h_5a1c62fd74efa2 1-239
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "39e4053327c29fa2281fe8d379d47e9fb2957500",
+  "prompts": {},
+  "humans": {
+    "h_5a1c62fd74efa2": {
+      "author": "skyitachi <skbysp@gmail.com>"
+    }
+  }
+}
